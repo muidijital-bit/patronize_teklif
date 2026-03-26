@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patronize x Mui Medya - Dijital Büyüme Teklifi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Modern ve Teknolojik Fontlar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#050505',
+                            primary: '#3B82F6',
+                            secondary: '#06B6D4',
+                            accent: '#8B5CF6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'tech-gradient': 'linear-gradient(to right, #3B82F6, #06B6D4)',
+                        'glass-gradient': 'linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%)',
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'blob-slow': 'blob 15s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            background-color: #050505; 
+            color: #E5E7EB;
+        }
+        
+        /* Premium Glassmorphism Efekti */
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            border-left: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            border-radius: 1.5rem;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Kart İçi Işık Yansıması */
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.03), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.7s ease;
+        }
+        .glass-panel:hover::before {
+            left: 200%;
+        }
+
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Izgara Arka Plan Maskesi */
+        .bg-grid {
+            background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PHBhdGggZD0iTTAgMGg0MHY0MEgweiIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0wIDM5LjVoNDBNMzkuNSAwdi00MCIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDMpIiBzdHJva2Utd2lkdGg9IjEiLz48L3N2Zz4=");
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+        }
+
+        /* Özel Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3B82F6; }
+
+        @media print {
+            .no-print { display: none; }
+            body { background: white; color: black; }
+            .glass-panel { box-shadow: none; border: 1px solid #ddd; background: white; color: black; filter: none; backdrop-filter: none;}
+            .text-gradient { background: none; -webkit-text-fill-color: black; color: black; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-primary selection:text-white overflow-x-hidden font-sans">
+
+    <!-- Dinamik Ambient Arka Plan (Sadece Görüntü, Etkileşim Yok) -->
+    <div class="fixed inset-0 z-[-1] pointer-events-none">
+        <div class="absolute inset-0 bg-grid opacity-60"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[60vw] h-[60vw] max-w-[600px] max-h-[600px] rounded-full bg-brand-primary/20 mix-blend-screen blur-[100px] md:blur-[140px] animate-blob"></div>
+        <div class="absolute top-[20%] right-[-10%] w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] rounded-full bg-brand-secondary/20 mix-blend-screen blur-[100px] md:blur-[120px] animate-blob-slow" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-[-20%] left-[10%] w-[70vw] h-[70vw] max-w-[700px] max-h-[700px] rounded-full bg-brand-accent/20 mix-blend-screen blur-[120px] md:blur-[160px] animate-blob" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Floating Glass Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 pt-4 px-4 transition-all duration-300 no-print">
+        <div class="max-w-6xl mx-auto glass-panel !rounded-full px-5 py-3 flex justify-between items-center shadow-2xl">
+            <!-- Mui Medya Logo -->
+            <a href="#" class="flex items-center">
+                <img src="https://muimedya.com/wp-content/uploads/2023/12/cropped-muimedya-logo.png" alt="Mui Medya" class="h-7 md:h-9 object-contain drop-shadow-lg">
+            </a>
+            
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-300">
+                <a href="#strateji" class="hover:text-white transition-colors drop-shadow-md">Strateji</a>
+                <a href="#neden-biz" class="hover:text-white transition-colors drop-shadow-md">Neden Biz?</a>
+                <a href="#gereksinimler" class="hover:text-white transition-colors drop-shadow-md">Süreç</a>
+                <a href="#fiyatlandirma" class="hover:text-white transition-colors drop-shadow-md">Yatırım</a>
+            </div>
+
+            <div class="flex items-center">
+                <a href="https://wa.me/903126840080" target="_blank" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-4 md:px-5 py-2 md:py-2.5 rounded-full text-sm font-semibold transition-all flex items-center gap-2 backdrop-blur-md shadow-[0_0_15px_rgba(255,255,255,0.05)] hover:shadow-[0_0_20px_rgba(6,182,212,0.4)]">
+                    <i class="fab fa-whatsapp text-lg text-green-400 drop-shadow-[0_0_8px_rgba(74,222,128,0.5)]"></i> 
+                    <span class="hidden sm:inline">Görüşme Planla</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-28 md:py-36 space-y-24 md:space-y-36">
+        
+        <!-- Hero Section -->
+        <section class="text-center space-y-8 relative z-10">
+            <div class="inline-flex items-center gap-2 glass-panel !rounded-full px-5 py-2 text-sm font-medium mb-2 text-brand-secondary border border-brand-secondary/30 shadow-[0_0_20px_rgba(6,182,212,0.15)]">
+                <i class="fas fa-rocket"></i> Mui Medya Özel Büyüme Teklifi
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-bold leading-tight tracking-tight text-white drop-shadow-2xl">
+                Patronize İçin <br/>
+                <span class="bg-tech-gradient text-gradient drop-shadow-lg">Yeni Nesil Büyüme</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto font-light leading-relaxed drop-shadow-md">
+                Mui Medya olarak, patronize.com.tr'nin e-ticaret potansiyelini maksimize etmek, Meta ve Google ekosistemlerinde veri odaklı ROAS (Reklam Getirisi) hedeflerini aşmak için tasarladığımız uçtan uca performans stratejisi.
+            </p>
+        </section>
+
+        <!-- Strateji Section -->
+        <section id="strateji" class="space-y-12 scroll-mt-32">
+            <div class="text-center space-y-4">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-white drop-shadow-lg">Çok Kanallı Dijital Strateji</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Moda sektörünün dinamiklerine uygun, yapay zeka destekli reklam mimarisi.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+                <!-- Meta Ads Glass Card -->
+                <div class="glass-panel p-6 md:p-10 group">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-blue-500/20 rounded-full blur-[60px] group-hover:bg-blue-500/30 transition-all -z-10"></div>
+                    <div class="w-14 h-14 bg-white/5 border border-white/10 text-blue-400 rounded-2xl flex items-center justify-center text-3xl mb-8 shadow-[0_0_20px_rgba(59,130,246,0.2)] backdrop-blur-md">
+                        <i class="fab fa-meta drop-shadow-lg"></i>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-display font-bold mb-4 text-white">Meta Ads Ekosistemi</h3>
+                    <p class="text-gray-300 mb-8 font-light">Görsel odaklı moda tüketicisini yakalama, marka bilinirliği yaratma ve dinamik yeniden pazarlama.</p>
+                    <ul class="space-y-4 text-gray-300 text-sm md:text-base">
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-full bg-brand-primary/20 border border-brand-primary/30 flex items-center justify-center text-brand-secondary shrink-0"><i class="fas fa-check text-xs"></i></div> 
+                            <span><strong>Dinamik Katalog (DPA):</strong> Ürünleri inceleyen kullanıcılara doğrudan ilgilendikleri ürünlerin gösterimi.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-full bg-brand-primary/20 border border-brand-primary/30 flex items-center justify-center text-brand-secondary shrink-0"><i class="fas fa-check text-xs"></i></div> 
+                            <span><strong>Lookalike Modellemesi:</strong> En değerli müşterilerinizden yola çıkarak benzer profildeki yeni alıcıların bulunması.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-full bg-brand-primary/20 border border-brand-primary/30 flex items-center justify-center text-brand-secondary shrink-0"><i class="fas fa-check text-xs"></i></div> 
+                            <span><strong>Reels Dönüşümleri:</strong> Dikey formatta dikkat çekici videolarla yüksek tıklama oranı (CTR) elde edilmesi.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Google Ads Glass Card -->
+                <div class="glass-panel p-6 md:p-10 group">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-cyan-500/20 rounded-full blur-[60px] group-hover:bg-cyan-500/30 transition-all -z-10"></div>
+                    <div class="w-14 h-14 bg-white/5 border border-white/10 text-cyan-400 rounded-2xl flex items-center justify-center text-3xl mb-8 shadow-[0_0_20px_rgba(6,182,212,0.2)] backdrop-blur-md">
+                        <i class="fab fa-google drop-shadow-lg"></i>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-display font-bold mb-4 text-white">Google Ads & PMax</h3>
+                    <p class="text-gray-300 mb-8 font-light">Satın alma niyeti en yüksek kullanıcıları yakalama ve Google'ın tüm envanterinde var olma.</p>
+                    <ul class="space-y-4 text-gray-300 text-sm md:text-base">
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-full bg-brand-secondary/20 border border-brand-secondary/30 flex items-center justify-center text-brand-secondary shrink-0"><i class="fas fa-check text-xs"></i></div> 
+                            <span><strong>Performance Max (PMax):</strong> Tüm ağlarda tek kampanya ile maksimum ROAS makine öğrenimi optimizasyonu.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-full bg-brand-secondary/20 border border-brand-secondary/30 flex items-center justify-center text-brand-secondary shrink-0"><i class="fas fa-check text-xs"></i></div> 
+                            <span><strong>Arama Ağı Hakimi:</strong> Yüksek hacimli kelimelerde listelenme ve marka kelimesi koruması.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-full bg-brand-secondary/20 border border-brand-secondary/30 flex items-center justify-center text-brand-secondary shrink-0"><i class="fas fa-check text-xs"></i></div> 
+                            <span><strong>Merchant Center:</strong> XML feed'lerinin kusursuz aktarımı ve ürün listelemelerinin optimizasyonu.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Neden Bizimle Çalışmalısınız? -->
+        <section id="neden-biz" class="scroll-mt-32">
+            <div class="text-center space-y-4 mb-12">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-white drop-shadow-lg">Neden <span class="bg-tech-gradient text-gradient">Mui Medya?</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Sadece bütçe harcayan bir ajans değil, markanızın e-ticaret büyüme ortağıyız.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                <div class="glass-panel p-6 text-center">
+                    <div class="w-14 h-14 mx-auto bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-2xl text-brand-primary mb-5 shadow-lg">
+                        <i class="fas fa-chart-pie drop-shadow-md"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2">Veri Odaklılık</h4>
+                    <p class="text-sm text-gray-400 font-light">Tüm stratejilerimizi tahmine dayalı değil, GA4 ve piksel verilerinize göre optimize ederiz.</p>
+                </div>
+                <div class="glass-panel p-6 text-center">
+                    <div class="w-14 h-14 mx-auto bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-2xl text-brand-secondary mb-5 shadow-lg">
+                        <i class="fas fa-store drop-shadow-md"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2">Sektör Uzmanlığı</h4>
+                    <p class="text-sm text-gray-400 font-light">Moda sektörünün sepet ortalaması, iade oranları ve trend dönüşüm metriklerine hakimiz.</p>
+                </div>
+                <div class="glass-panel p-6 text-center">
+                    <div class="w-14 h-14 mx-auto bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-2xl text-brand-accent mb-5 shadow-lg">
+                        <i class="fas fa-search-dollar drop-shadow-md"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2">Ölçeklenebilir ROAS</h4>
+                    <p class="text-sm text-gray-400 font-light">Amacımız sadece trafik çekmek değil, sepeti kasaya çevirip reklam getirinizi katlamaktır.</p>
+                </div>
+                <div class="glass-panel p-6 text-center">
+                    <div class="w-14 h-14 mx-auto bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-2xl text-green-400 mb-5 shadow-lg">
+                        <i class="fas fa-desktop drop-shadow-md"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2">Şeffaf Raporlama</h4>
+                    <p class="text-sm text-gray-400 font-light">Harcanan bütçe ve elde edilen ciro üzerinden net, anlaşılır sunumlar gerçekleştiririz.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gereksinimler Section -->
+        <section id="gereksinimler" class="scroll-mt-32">
+            <div class="glass-panel p-8 md:p-16">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-brand-primary/10 rounded-full blur-[80px] -z-10"></div>
+                
+                <h2 class="text-3xl md:text-5xl font-display font-bold mb-12 text-center text-white drop-shadow-lg">İş Birliği & Süreç</h2>
+                
+                <div class="grid md:grid-cols-2 gap-12 md:gap-20">
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 border-b border-white/10 pb-4">
+                            <div class="w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-white shadow-lg">
+                                <i class="fas fa-building text-xl"></i>
+                            </div>
+                            <h4 class="text-2xl font-display font-bold text-white">Patronize Ekibinden</h4>
+                        </div>
+                        <ul class="space-y-5 text-gray-300 text-sm md:text-base">
+                            <li class="flex items-start gap-3"><i class="fas fa-chevron-right text-brand-secondary mt-1"></i> Yeni sezon ürünlerin yüksek kaliteli, web uyumlu görselleri.</li>
+                            <li class="flex items-start gap-3"><i class="fas fa-chevron-right text-brand-secondary mt-1"></i> Reels/TikTok formatlarına uygun dikey video materyalleri.</li>
+                            <li class="flex items-start gap-3"><i class="fas fa-chevron-right text-brand-secondary mt-1"></i> Dinamik kataloglar için kesintisiz çalışan XML / Ürün Feed linki.</li>
+                            <li class="flex items-start gap-3"><i class="fas fa-chevron-right text-brand-secondary mt-1"></i> Kampanya veya ücretsiz kargo günlerinin önceden ajansla paylaşılması.</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 border-b border-white/10 pb-4">
+                            <div class="w-12 h-12 bg-brand-primary/10 border border-brand-primary/20 rounded-xl flex items-center justify-center text-brand-primary shadow-[0_0_15px_rgba(59,130,246,0.2)]">
+                                <i class="fas fa-laptop-code text-xl"></i>
+                            </div>
+                            <h4 class="text-2xl font-display font-bold text-white">Mui Medya Tarafından</h4>
+                        </div>
+                        <ul class="space-y-5 text-gray-300 text-sm md:text-base">
+                            <li class="flex items-start gap-3"><i class="fas fa-code text-brand-primary mt-1"></i> GTM, Pixel, CAPI ve GA4 e-ticaret kurulumlarının teknik entegrasyonu.</li>
+                            <li class="flex items-start gap-3"><i class="fas fa-pen-nib text-brand-primary mt-1"></i> Satış tetikleyici reklam metinlerinin hazırlanması ve A/B testleri.</li>
+                            <li class="flex items-start gap-3"><i class="fas fa-sliders-h text-brand-primary mt-1"></i> Kampanya bütçe optimizasyonu, negatif kelime ve kitle yönetimi.</li>
+                            <li class="flex items-start gap-3"><i class="fas fa-chart-bar text-brand-primary mt-1"></i> Marka yöneticileriyle haftalık/aylık strateji değerlendirme toplantıları.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fiyatlandırma Section -->
+        <section id="fiyatlandirma" class="scroll-mt-32">
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-white drop-shadow-lg">Yatırım Planlaması</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Uzun vadeli büyüme ve kazan-kazan ilkesine dayalı esnek modelimiz.</p>
+            </div>
+            
+            <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-6 md:gap-8 relative">
+                
+                <!-- İlk 3 Ay -->
+                <div class="glass-panel p-8 md:p-10 border-t-2 border-t-brand-primary">
+                    <div class="absolute top-5 right-5 bg-brand-primary/10 text-brand-primary text-xs font-bold px-3 py-1 rounded-full border border-brand-primary/20 backdrop-blur-md">AŞAMA 1</div>
+                    <h3 class="text-2xl font-display font-bold text-white mb-2">İlk 3 Ay</h3>
+                    <p class="text-gray-400 text-sm mb-8 font-light h-10">Teknik altyapı kurulumu, yapay zekanın veriyi öğrenmesi ve taban ROAS'ın oturtulması.</p>
+                    
+                    <div class="mb-10 p-6 rounded-2xl bg-white/5 border border-white/5">
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl md:text-5xl font-bold text-white tracking-tight">25K</span>
+                            <span class="text-xl text-gray-400">TL</span>
+                            <span class="text-gray-500 ml-1">/ ay</span>
+                        </div>
+                        <div class="text-sm text-brand-primary mt-2">+ KDV Sabit Hizmet Bedeli</div>
+                    </div>
+
+                    <ul class="space-y-4 text-sm md:text-base text-gray-300">
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-brand-primary drop-shadow-md"></i> Tam kapsamlı teknik kurulumlar</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-brand-primary drop-shadow-md"></i> Piksel ve GA4 Purchase optimizasyonları</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-brand-primary drop-shadow-md"></i> Sınırsız kampanya yönetimi</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-brand-primary drop-shadow-md"></i> Düzenli teknik raporlama</li>
+                    </ul>
+                </div>
+
+                <!-- 4. Ay ve Sonrası (Vurgulu) -->
+                <div class="glass-panel p-8 md:p-10 border-t-2 border-t-brand-secondary !border-brand-secondary/30 shadow-[0_0_40px_rgba(6,182,212,0.15)] transform md:-translate-y-4">
+                    <div class="absolute inset-0 bg-gradient-to-b from-brand-secondary/5 to-transparent pointer-events-none"></div>
+                    <div class="absolute top-5 right-5 bg-brand-secondary/10 text-brand-secondary text-xs font-bold px-3 py-1 rounded-full border border-brand-secondary/30 backdrop-blur-md">AŞAMA 2</div>
+                    
+                    <h3 class="text-2xl font-display font-bold text-white mb-2">4. Ay ve Sonrası</h3>
+                    <p class="text-gray-400 text-sm mb-8 font-light h-10">Hedeflenen ciro ivmesine ulaşıldığında, ortak büyüme ve performans ölçekleme odaklı yeni dönem.</p>
+                    
+                    <div class="mb-10 p-6 rounded-2xl bg-gradient-to-br from-white/10 to-white/5 border border-white/10 flex flex-col justify-center min-h-[120px]">
+                        <div class="text-2xl md:text-3xl font-bold bg-tech-gradient text-gradient pb-1">Performans & Ölçek</div>
+                        <div class="text-sm text-gray-300 mt-2 font-medium">Dinamik Fiyatlandırma Modeli</div>
+                    </div>
+
+                    <ul class="space-y-4 text-sm md:text-base text-gray-300">
+                        <li class="flex items-start gap-3"><i class="fas fa-arrow-trend-up text-brand-secondary mt-1 drop-shadow-md"></i> Hedeflenen ROAS sağlandıkça yeni komisyon/ücret anlaşması</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-arrow-trend-up text-brand-secondary mt-1 drop-shadow-md"></i> Harcama bütçesine dayalı yüzdelik model (%X) imkanı</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-arrow-trend-up text-brand-secondary mt-1 drop-shadow-md"></i> Ciro hedeflerine göre 3. ay sonunda yeni sözleşme</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <p class="text-center text-xs text-gray-500 mt-8 font-light drop-shadow-sm">* Belirtilen rakamlar ajans yönetim bedelidir. Google ve Meta'ya ödenecek reklam bütçeleri dahil değildir.</p>
+        </section>
+
+    </main>
+
+    <!-- Footer CTA -->
+    <footer class="mt-12 no-print relative overflow-hidden">
+        <div class="glass-panel rounded-none !border-x-0 !border-b-0 py-16 md:py-24 text-center z-10 relative">
+            <div class="max-w-4xl mx-auto px-6 space-y-8">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-white drop-shadow-lg">E-Ticarette Yeni Bir Sayfa Açalım</h2>
+                <p class="text-gray-300 max-w-xl mx-auto font-light text-lg">
+                    Teklifi onaylamak veya detayları konuşmak için Mui Medya uzmanlarıyla hemen iletişime geçin. Hedeflerinizi birlikte gerçekleştirelim.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
+                    <a href="https://wa.me/903126840080" target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-full bg-tech-gradient text-white font-bold text-lg hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] hover:scale-105 transition-all duration-300 flex items-center justify-center gap-3">
+                        <i class="fab fa-whatsapp text-2xl drop-shadow-md"></i> +90 312 684 00 80
+                    </a>
+                </div>
+                
+                <div class="pt-12 text-sm text-gray-500">
+                    &copy; 2024 Mui Medya. Tüm hakları saklıdır.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
